@@ -1,12 +1,27 @@
 import "dotenv/config";
 import { db } from "@/db";
-import { sitePages } from "@/db/schema";
+import { siteLayouts, sitePages } from "@/db/schema";
+import { DEFAULT_LAYOUT_PUCK_DATA } from "@/lib/layouts/admin-queries";
 
 const INITIAL_PAGES: { path: string; title: string }[] = [
   { path: "/", title: "Home" },
 ];
 
 async function main() {
+  await db
+    .insert(siteLayouts)
+    .values({
+      name: "Default Layout",
+      slug: "default",
+      isDefault: true,
+      data: DEFAULT_LAYOUT_PUCK_DATA as unknown as Record<string, unknown>,
+      publishedData: DEFAULT_LAYOUT_PUCK_DATA as unknown as Record<string, unknown>,
+      publishedAt: new Date(),
+    })
+    .onDuplicateKeyUpdate({
+      set: { slug: "default" },
+    });
+
   for (const page of INITIAL_PAGES) {
     await db
       .insert(sitePages)
@@ -20,7 +35,7 @@ async function main() {
       });
   }
 
-  console.log(`Seed site_pages selesai (${INITIAL_PAGES.length} halaman).`);
+  console.log(`Seed selesai: Default Layout + ${INITIAL_PAGES.length} halaman.`);
   process.exit(0);
 }
 

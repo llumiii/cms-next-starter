@@ -9,6 +9,7 @@ export type AdminSitePageRow = {
   path: string;
   title: string;
   mode: "default" | "custom";
+  layoutId: number | null;
   hasPublishedData: boolean;
   publishedAt: string | null;
   updatedAt: string;
@@ -35,6 +36,7 @@ export async function listSitePages(): Promise<AdminSitePageRow[]> {
       path: sitePages.path,
       title: sitePages.title,
       mode: sitePages.mode,
+      layoutId: sitePages.layoutId,
       publishedData: sitePages.publishedData,
       publishedAt: sitePages.publishedAt,
       updatedAt: sitePages.updatedAt,
@@ -47,6 +49,7 @@ export async function listSitePages(): Promise<AdminSitePageRow[]> {
     path: r.path,
     title: r.title,
     mode: r.mode,
+    layoutId: r.layoutId,
     hasPublishedData: r.publishedData !== null,
     publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
     updatedAt: r.updatedAt.toISOString(),

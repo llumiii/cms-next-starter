@@ -5,9 +5,6 @@ import { Suspense } from "react";
 export const metadata: Metadata = {
   title: "Sitcomasia - Investing in Tomorrow",
   description: "Deskripsi project",
-  icons: {
-    icon: "/media/logo/sitcomicon-sq.png",
-  },
 };
 
 export const viewport: Viewport = {

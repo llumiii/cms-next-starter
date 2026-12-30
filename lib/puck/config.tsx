@@ -396,6 +396,8 @@ export type PuckBlocks = {
   Footer: {
     outlineName?: string;
     background?: "white" | "zinc-dotted" | "slate-800" | "brand" | "brand-dark";
+    logoSrc?: string;
+    brandName?: string;
     address?: string;
     phone?: string;
     showMap?: boolean;
@@ -2815,18 +2817,7 @@ export const puckConfig: Config<PuckBlocks> = {
           "Dipercaya oleh berbagai merek global, mitra strategis, dan pelanggan di seluruh Asia Tenggara.",
         enableCategoryTabs: true,
         logoColorMode: "hover",
-        logos: [
-          { name: "Apple ASP", imageUrl: "/media/brand-partners/appleasp.svg", category: "brand", url: "" },
-          { name: "Samsung", imageUrl: "/media/brand-partners/samsung-biru.png", category: "brand", url: "" },
-          { name: "Huawei", imageUrl: "/media/brand-partners/huawei.png", category: "brand", url: "" },
-          { name: "Epson", imageUrl: "/media/brand-partners/epsonsp.svg", category: "partner", url: "" },
-          { name: "Seagate", imageUrl: "/media/brand-partners/seagate.png", category: "partner", url: "" },
-          { name: "Western Digital", imageUrl: "/media/brand-partners/wd.svg", category: "partner", url: "" },
-          { name: "SanDisk", imageUrl: "/media/brand-partners/sandisk.svg", category: "partner", url: "" },
-          { name: "Nokia", imageUrl: "/media/brand-partners/nokia.svg", category: "customer", url: "" },
-          { name: "Mitsubishi", imageUrl: "/media/brand-partners/mitsubishi.svg", category: "customer", url: "" },
-          { name: "Omron", imageUrl: "/media/brand-partners/omron.svg", category: "customer", url: "" },
-        ],
+        logos: [],
       },
       render: ({
         background,
@@ -2872,6 +2863,22 @@ export const puckConfig: Config<PuckBlocks> = {
             { label: "Abu-abu Bertitik (Zinc Dotted)", value: "zinc-dotted" },
           ],
         },
+        logoSrc: {
+          type: "custom",
+          label: "Logo (opsional)",
+          render: ({ value, onChange }) => (
+            <ImageUploadField
+              label="Logo (opsional)"
+              value={value ?? ""}
+              onChange={onChange}
+            />
+          ),
+        },
+        brandName: {
+          type: "text",
+          label: "Nama Brand (jika tanpa logo)",
+          placeholder: "My Company",
+        },
         address: {
           type: "textarea",
           label: "Alamat",
@@ -2903,18 +2910,20 @@ export const puckConfig: Config<PuckBlocks> = {
       },
       defaultProps: {
         background: "slate-800",
-        address:
-          "Komplek Perkantoran Duta Merlin\nBlok C No. 6-7\nJl. Gajah Mada No.3-5 , RT.2/RW.8,\nPetojo Utara, Kecamatan Gambir\nKota Jakarta Pusat, DKI Jakarta\n10130",
-        phone: "(021) 634 7726",
-        showMap: true,
-        mapUrl:
-          "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4777.638388235056!2d106.81645507578833!3d-6.166750660436477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f606e1f96257%3A0x2f1ce2e7f4270fb3!2sSitcomasia%20Group!5e1!3m2!1sen!2sid!4v1793180041599!5m2!1sen!2sid",
+        logoSrc: "",
+        brandName: "My Company",
+        address: "Jl. Contoh No. 123\nJakarta, Indonesia",
+        phone: "(021) 000 0000",
+        showMap: false,
+        mapUrl: "",
       },
       render: ({
         background = "slate-800",
+        logoSrc,
+        brandName = "My Company",
         address,
         phone,
-        showMap = true,
+        showMap = false,
         mapUrl,
         puck,
       }) => {
@@ -3011,12 +3020,18 @@ export const puckConfig: Config<PuckBlocks> = {
             <div className="relative z-10 mx-auto flex w-full max-w-[96rem] flex-col gap-10 px-4 sm:px-6 lg:flex-row lg:gap-8 lg:px-0">
               {/* Alamat */}
               <div className={`flex flex-col gap-4 ${showMap && safeMapUrl ? "lg:w-1/3" : "lg:w-1/2"}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/media/logo/sitcomicon-sq.png"
-                  alt="SITCOMASIA"
-                  className={`w-[56px] sm:w-[72px] ${isDark ? "brightness-0 invert" : ""}`}
-                />
+                {logoSrc && isSafeImageSrc(logoSrc) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={logoSrc}
+                    alt={brandName || "Logo"}
+                    className={`w-[56px] object-contain sm:w-[72px] ${isDark ? "brightness-0 invert" : ""}`}
+                  />
+                ) : (
+                  <span className={`font-poppins text-lg font-[700] ${textCls}`}>
+                    {brandName || "My Company"}
+                  </span>
+                )}
                 {address && (
                   <address
                     className={`whitespace-pre-line font-poppins text-sm not-italic leading-relaxed ${textCls}`}

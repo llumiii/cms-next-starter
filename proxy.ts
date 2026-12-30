@@ -20,5 +20,6 @@ export const config = {
     "/admin/change-password/:path*",
     "/page",
     "/page/edit/:path*",
+    "/page/layout/:path*",
   ],
 };

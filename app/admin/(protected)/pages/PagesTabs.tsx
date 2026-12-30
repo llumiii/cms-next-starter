@@ -1,20 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { FileCode2, FolderTree } from "lucide-react";
+import { FileCode2, FolderTree, LayoutTemplate } from "lucide-react";
+import type { AdminSiteLayoutRow } from "@/lib/layouts/admin-queries";
 import type { AdminNavTopItem } from "@/lib/navigation/admin-queries";
 import type { AdminSitePageRow } from "@/lib/pages/admin-queries";
 import NavTreeManager from "./NavTreeManager";
+import SiteLayoutsTable from "./SiteLayoutsTable";
 import SitePagesTable from "./SitePagesTable";
 
 export default function PagesTabs({
   pages,
+  layouts,
   navTree,
 }: {
   pages: AdminSitePageRow[];
+  layouts: AdminSiteLayoutRow[];
   navTree: AdminNavTopItem[];
 }) {
-  const [tab, setTab] = useState<"pages" | "navbar">("pages");
+  const [tab, setTab] = useState<"pages" | "layouts" | "navbar">("pages");
 
   const navGroups = navTree
     .filter((item) => item.href === null)
@@ -43,6 +47,18 @@ export default function PagesTabs({
           </button>
           <button
             type="button"
+            onClick={() => setTab("layouts")}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              tab === "layouts"
+                ? "bg-[#056ee9] text-white shadow-xs"
+                : "text-[#4b5675] hover:bg-[#f9f9fb] hover:text-[#071437]"
+            }`}
+          >
+            <LayoutTemplate size={14} />
+            Layout
+          </button>
+          <button
+            type="button"
             onClick={() => setTab("navbar")}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
               tab === "navbar"
@@ -57,7 +73,9 @@ export default function PagesTabs({
       </div>
 
       {tab === "pages" ? (
-        <SitePagesTable pages={pages} navGroups={navGroups} />
+        <SitePagesTable pages={pages} layouts={layouts} navGroups={navGroups} />
+      ) : tab === "layouts" ? (
+        <SiteLayoutsTable layouts={layouts} />
       ) : (
         <NavTreeManager initialTree={navTree} pageIdByPath={pageIdByPath} />
       )}

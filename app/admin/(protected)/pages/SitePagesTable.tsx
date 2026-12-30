@@ -3,6 +3,8 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { ExternalLink, FileCode2, Pencil, Plus, Trash2 } from "lucide-react";
+import type { AdminSiteLayoutRow } from "@/lib/layouts/admin-queries";
+import { setPageLayout } from "@/lib/layouts/actions";
 import type { AdminSitePageRow } from "@/lib/pages/admin-queries";
 import { deleteSitePage, setPageMode } from "@/lib/pages/actions";
 import { BUILTIN_PAGE_PATHS } from "@/lib/pages/constants";
@@ -23,15 +25,32 @@ const formatDateTime = (iso: string | null) => {
 
 export default function SitePagesTable({
   pages,
+  layouts,
   navGroups,
 }: {
   pages: AdminSitePageRow[];
+  layouts: AdminSiteLayoutRow[];
   navGroups: NavGroupOption[];
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<number | null>(null);
   const [pending, startTransition] = useTransition();
+
+  const defaultLayout = layouts.find((l) => l.isDefault);
+
+  function handleLayoutChange(id: number, value: string) {
+    const nextLayoutId = value ? Number(value) : null;
+    setError(null);
+    setPendingId(id);
+    startTransition(async () => {
+      const res = await setPageLayout(id, nextLayoutId);
+      setPendingId(null);
+      if (!res.ok) {
+        setError(res.error);
+      }
+    });
+  }
 
   function handleModeChange(id: number, nextMode: "default" | "custom") {
     setError(null);
@@ -128,6 +147,9 @@ export default function SitePagesTable({
                   Mode Tampilan
                 </th>
                 <th scope="col" className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider">
+                  Layout
+                </th>
+                <th scope="col" className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider">
                   Terakhir Publish
                 </th>
                 <th scope="col" className="px-5 py-3 text-right text-[11px] font-semibold uppercase tracking-wider">
@@ -138,7 +160,7 @@ export default function SitePagesTable({
             <tbody className="divide-y divide-[#f1f1f4] text-[#071437]">
               {pages.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-5 py-12 text-center text-[#5f6b7d]">
+                  <td colSpan={6} className="px-5 py-12 text-center text-[#5f6b7d]">
                     Belum ada halaman terdaftar.
                   </td>
                 </tr>
@@ -188,6 +210,24 @@ export default function SitePagesTable({
                           Custom
                         </button>
                       </div>
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <select
+                        aria-label={`Pilih layout untuk ${p.title}`}
+                        disabled={isRowPending}
+                        value={p.layoutId ? String(p.layoutId) : ""}
+                        onChange={(e) => handleLayoutChange(p.id, e.target.value)}
+                        className="h-7 max-w-[180px] rounded-lg border border-[#e1e3ea] bg-white px-2 text-[11px] font-medium text-[#071437] outline-none transition-colors hover:border-[#1b84ff] focus:border-[#1b84ff] disabled:opacity-50"
+                      >
+                        <option value="">
+                          Default{defaultLayout ? ` (${defaultLayout.name})` : ""}
+                        </option>
+                        {layouts.map((l) => (
+                          <option key={l.id} value={l.id}>
+                            {l.name}
+                          </option>
+                        ))}
+                      </select>
                     </td>
                     <td className="whitespace-nowrap px-5 py-3.5 text-[#5f6b7d]">
                       {formatDateTime(p.publishedAt)}

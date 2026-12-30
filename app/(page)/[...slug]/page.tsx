@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Data } from "@puckeditor/core";
 import { Render } from "@puckeditor/core/rsc";
 import DefaultPlainPage from "@/components/DefaultPlainPage";
+import PageWithLayout from "@/components/PageWithLayout";
 import { getNavItems } from "@/lib/navigation/queries";
 import { getDynamicPage } from "@/lib/pages/queries";
 import { normalizePagePath } from "@/lib/pages/constants";
@@ -22,17 +23,23 @@ async function DynamicPageContent({ params }: { params: Params }) {
   if (page.mode === "custom" && page.publishedData) {
     const navItems = await getNavItems();
     return (
-      <div className="relative flex w-full flex-col">
-        <Render
-          config={puckConfig}
-          data={page.publishedData as Data<PuckBlocks>}
-          metadata={{ navItems }}
-        />
-      </div>
+      <PageWithLayout layoutId={page.layoutId}>
+        <div className="relative flex w-full flex-col">
+          <Render
+            config={puckConfig}
+            data={page.publishedData as Data<PuckBlocks>}
+            metadata={{ navItems }}
+          />
+        </div>
+      </PageWithLayout>
     );
   }
 
-  return <DefaultPlainPage title={page.title} />;
+  return (
+    <PageWithLayout layoutId={page.layoutId}>
+      <DefaultPlainPage title={page.title} />
+    </PageWithLayout>
+  );
 }
 
 export default function DynamicSitePage({ params }: { params: Params }) {

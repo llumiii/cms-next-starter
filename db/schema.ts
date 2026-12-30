@@ -56,11 +56,24 @@ export const navItems = mysqlTable(
   (t) => [index("nav_parent_sort_idx").on(t.parentId, t.sortOrder)],
 );
 
+export const siteLayouts = mysqlTable("site_layouts", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 150 }).notNull(),
+  slug: varchar("slug", { length: 150 }).notNull().unique(),
+  isDefault: boolean("is_default").notNull().default(false),
+  data: json("data").$type<Record<string, unknown> | null>(),
+  publishedData: json("published_data").$type<Record<string, unknown> | null>(),
+  publishedAt: timestamp("published_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
 export const sitePages = mysqlTable("site_pages", {
   id: int("id").autoincrement().primaryKey(),
   path: varchar("path", { length: 255 }).notNull().unique(),
   title: varchar("title", { length: 150 }).notNull(),
   mode: mysqlEnum("mode", ["default", "custom"]).notNull().default("default"),
+  layoutId: int("layout_id").references(() => siteLayouts.id, { onDelete: "set null" }),
   data: json("data").$type<Record<string, unknown> | null>(),
   publishedData: json("published_data").$type<Record<string, unknown> | null>(),
   publishedAt: timestamp("published_at"),

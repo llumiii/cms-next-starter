@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/dal";
 import LoginForm from "./login-form";
@@ -32,16 +31,10 @@ export default function LoginPage() {
       {/* Header bar */}
       <header className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10">
         <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/media/logo/sitcomicon-sq.png"
-            alt="Sitcomasia Logo"
-            width={34}
-            height={34}
-            className="h-8 w-8 object-contain"
-          />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#056ee9] text-sm font-bold text-white shadow-xs">C</div>
           <div className="flex flex-col">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0b63c9]">
-              Sitcomasia
+              CMS Starter
             </span>
             <span className="text-sm font-semibold text-[#071437]">
               CMS Portal

@@ -22,11 +22,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Sitcomasia - Investing in Tomorrow",
-  description: "Deskripsi project",
-  icons: {
-    icon: "/media/logo/sitcomicon-sq.png",
-  },
+  title: "CMS Starter",
+  description: "Next.js + Puck Visual CMS Starter",
 };
 
 export const viewport: Viewport = {

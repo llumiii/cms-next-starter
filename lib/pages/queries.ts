@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { and, eq, isNotNull } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { Data } from "@puckeditor/core";
 import { db } from "@/db";
 import { sitePages } from "@/db/schema";
@@ -9,10 +9,13 @@ export type DynamicPageResult = {
   title: string;
   path: string;
   mode: "default" | "custom";
+  layoutId: number | null;
   publishedData: Data | null;
 };
 
-export async function getPageRender(path: string): Promise<{ data: Data } | null> {
+export async function getPageRender(
+  path: string,
+): Promise<{ data: Data | null; layoutId: number | null }> {
   "use cache";
   cacheTag("pages");
   cacheTag(`page:${path}`);
@@ -20,22 +23,23 @@ export async function getPageRender(path: string): Promise<{ data: Data } | null
 
   const [row] = await db
     .select({
+      mode: sitePages.mode,
+      layoutId: sitePages.layoutId,
       publishedData: sitePages.publishedData,
     })
     .from(sitePages)
-    .where(
-      and(
-        eq(sitePages.path, path),
-        eq(sitePages.mode, "custom"),
-        isNotNull(sitePages.publishedData),
-      ),
-    )
+    .where(eq(sitePages.path, path))
     .limit(1);
 
-  if (!row || !row.publishedData) return null;
+  if (!row) return { data: null, layoutId: null };
 
-  // Return plain object (never returns draft `data`)
-  return { data: JSON.parse(JSON.stringify(row.publishedData)) as Data };
+  return {
+    layoutId: row.layoutId,
+    data:
+      row.mode === "custom" && row.publishedData
+        ? (JSON.parse(JSON.stringify(row.publishedData)) as Data)
+        : null,
+  };
 }
 
 export async function getDynamicPage(
@@ -51,6 +55,7 @@ export async function getDynamicPage(
       title: sitePages.title,
       path: sitePages.path,
       mode: sitePages.mode,
+      layoutId: sitePages.layoutId,
       publishedData: sitePages.publishedData,
     })
     .from(sitePages)
@@ -63,6 +68,7 @@ export async function getDynamicPage(
     title: row.title,
     path: row.path,
     mode: row.mode,
+    layoutId: row.layoutId,
     publishedData:
       row.mode === "custom" && row.publishedData
         ? (JSON.parse(JSON.stringify(row.publishedData)) as Data)

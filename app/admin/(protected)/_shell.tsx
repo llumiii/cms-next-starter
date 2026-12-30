@@ -3,7 +3,6 @@ import { CHANGE_PASSWORD_PATH } from "@/lib/auth/constants";
 import { logout } from "../login/actions";
 import { LogOut, KeyRound, Globe } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { redirect } from "next/navigation";
 import DashboardSidebar from "@/components/DashboardSidebar";
 
@@ -31,16 +30,10 @@ export default async function AdminShell({
       <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center justify-between border-b border-[#e1e3ea] bg-white px-4 shadow-[0_2px_4px_rgba(0,0,0,0.02)] sm:px-6">
         <div className="flex items-center gap-3 sm:gap-6">
           <Link href="/admin/dashboard" className="flex items-center gap-2.5">
-            <Image
-              src="/media/logo/sitcomicon-sq.png"
-              alt="Sitcomasia Icon"
-              width={30}
-              height={30}
-              className="h-7 w-7 object-contain"
-            />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#056ee9] text-xs font-bold text-white">C</div>
             <div className="flex flex-col leading-none">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#0b63c9]">
-                Sitcomasia
+                CMS Starter
               </span>
               <span className="text-sm font-bold tracking-tight text-[#071437]">
                 CMS Portal
