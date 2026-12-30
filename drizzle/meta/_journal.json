@@ -15,6 +15,13 @@
       "when": 1798602605471,
       "tag": "0001_site_layouts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798604944724,
+      "tag": "0002_site_settings",
+      "breakpoints": true
     }
   ]
 }

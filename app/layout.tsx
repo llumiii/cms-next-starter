@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import TrackVisit from "@/components/TrackVisit";
+import { getSiteSettings } from "@/lib/settings/queries";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,10 +22,26 @@ const poppins = Poppins({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "CMS Starter",
-  description: "Next.js + Puck Visual CMS Starter",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+
+  return {
+    title: {
+      default: settings.defaultPageTitle,
+      template: `%s - ${settings.defaultPageTitle}`,
+    },
+    description: "Next.js + Puck Visual CMS Starter",
+    ...(settings.faviconUrl
+      ? {
+          icons: {
+            icon: settings.faviconUrl,
+            shortcut: settings.faviconUrl,
+            apple: settings.faviconUrl,
+          },
+        }
+      : {}),
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

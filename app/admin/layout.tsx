@@ -1,11 +1,6 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import "./../globals.css";
 import { Suspense } from "react";
-
-export const metadata: Metadata = {
-  title: "Sitcomasia - Investing in Tomorrow",
-  description: "Deskripsi project",
-};
 
 export const viewport: Viewport = {
   width: "device-width",

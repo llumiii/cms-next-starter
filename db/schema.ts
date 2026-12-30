@@ -80,3 +80,10 @@ export const sitePages = mysqlTable("site_pages", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 });
+
+export const siteSettings = mysqlTable("site_settings", {
+  id: int("id").primaryKey(),
+  defaultPageTitle: varchar("default_page_title", { length: 150 }).notNull().default("CMS Starter"),
+  faviconUrl: varchar("favicon_url", { length: 512 }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});

@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Users,
   PanelTop,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,6 +29,12 @@ const MENU: MenuItem[] = [
     href: "/admin/pages",
     icon: PanelTop,
     description: "Halaman & menu navigasi",
+  },
+  {
+    label: "Site Settings",
+    href: "/admin/site-settings",
+    icon: Settings,
+    description: "Favicon & judul halaman",
   },
   {
     label: "User Management",

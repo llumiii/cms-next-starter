@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Data } from "@puckeditor/core";
 import { Render } from "@puckeditor/core/rsc";
@@ -10,6 +11,24 @@ import { normalizePagePath } from "@/lib/pages/constants";
 import { puckConfig, type PuckBlocks } from "@/lib/puck/config";
 
 type Params = Promise<{ slug: string[] }>;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const pagePath = normalizePagePath(`/${slug.join("/")}`);
+  const page = await getDynamicPage(pagePath);
+
+  if (!page) {
+    return {};
+  }
+
+  return {
+    title: page.title,
+  };
+}
 
 async function DynamicPageContent({ params }: { params: Params }) {
   const { slug } = await params;
