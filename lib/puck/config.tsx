@@ -230,6 +230,8 @@ export type PuckBlocks = {
     heightPx?: number;
     buttonLabel: string;
     buttonHref: string;
+    secondaryButtonLabel?: string;
+    secondaryButtonHref?: string;
   };
   Section: {
     outlineName?: string;
@@ -544,6 +546,21 @@ export const puckConfig: Config<PuckBlocks> = {
             />
           ),
         },
+        secondaryButtonLabel: {
+          type: "text",
+          label: "Teks Tombol Kedua (opsional)",
+        },
+        secondaryButtonHref: {
+          type: "custom",
+          label: "Link Tombol Kedua (opsional)",
+          render: ({ value, onChange }) => (
+            <HrefField
+              label="Link Tombol Kedua (opsional)"
+              value={value ?? ""}
+              onChange={onChange}
+            />
+          ),
+        },
       },
       resolveFields: (data, { fields }) => {
         if (data.props.heightMode === "fullscreen") {
@@ -563,6 +580,8 @@ export const puckConfig: Config<PuckBlocks> = {
         heightPx: 520,
         buttonLabel: "Tentang Kami",
         buttonHref: "/about-us",
+        secondaryButtonLabel: "",
+        secondaryButtonHref: "",
       },
       render: ({
         title,
@@ -573,6 +592,8 @@ export const puckConfig: Config<PuckBlocks> = {
         heightPx,
         buttonLabel,
         buttonHref,
+        secondaryButtonLabel,
+        secondaryButtonHref,
       }) => {
         const bgSrc =
           backgroundImage && isSafeImageSrc(backgroundImage)
@@ -612,13 +633,30 @@ export const puckConfig: Config<PuckBlocks> = {
                   {subtitle}
                 </p>
               )}
-              {buttonLabel && buttonHref && isSafePageHref(buttonHref) && (
-                <SafeLink
-                  href={buttonHref}
-                  className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#145daa] px-6 py-3 font-poppins text-sm font-[600] text-white transition-colors hover:bg-[#0f4a8a]"
-                >
-                  {buttonLabel}
-                </SafeLink>
+              {((buttonLabel && buttonHref && isSafePageHref(buttonHref)) ||
+                (secondaryButtonLabel &&
+                  secondaryButtonHref &&
+                  isSafePageHref(secondaryButtonHref))) && (
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+                  {buttonLabel && buttonHref && isSafePageHref(buttonHref) && (
+                    <SafeLink
+                      href={buttonHref}
+                      className="inline-flex items-center justify-center rounded-lg bg-[#145daa] px-6 py-3 font-poppins text-sm font-[600] text-white transition-colors hover:bg-[#0f4a8a]"
+                    >
+                      {buttonLabel}
+                    </SafeLink>
+                  )}
+                  {secondaryButtonLabel &&
+                    secondaryButtonHref &&
+                    isSafePageHref(secondaryButtonHref) && (
+                      <SafeLink
+                        href={secondaryButtonHref}
+                        className="inline-flex items-center justify-center rounded-lg border border-white/40 bg-white/10 px-6 py-3 font-poppins text-sm font-[600] text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                      >
+                        {secondaryButtonLabel}
+                      </SafeLink>
+                    )}
+                </div>
               )}
             </div>
           </section>

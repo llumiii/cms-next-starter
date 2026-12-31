@@ -55,7 +55,12 @@ function validateHrefFieldsInTree(node: unknown): string | null {
 
   const record = node as Record<string, unknown>;
   for (const [key, value] of Object.entries(record)) {
-    if ((key === "href" || key === "buttonHref") && typeof value === "string") {
+    if (
+      (key === "href" ||
+        key === "buttonHref" ||
+        key === "secondaryButtonHref") &&
+      typeof value === "string"
+    ) {
       const trimmed = value.trim();
       if (trimmed !== "" && !isSafePageHref(trimmed)) {
         return `URL tidak valid ("${trimmed}"). Gunakan awalan /, #, https://, mailto:, atau tel:`;
