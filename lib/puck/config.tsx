@@ -494,7 +494,7 @@ export const puckConfig: Config<PuckBlocks> = {
       label: "Hero Banner",
       fields: {
         outlineName: OUTLINE_NAME_FIELD,
-        title: { type: "text", label: "Judul" },
+        title: { type: "textarea", label: "Judul" },
         subtitle: { type: "textarea", label: "Subjudul" },
         backgroundImage: {
           type: "custom",
@@ -604,7 +604,7 @@ export const puckConfig: Config<PuckBlocks> = {
               style={{ opacity }}
             />
             <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-6 text-center">
-              <h1 className="font-poppins text-3xl font-[700] leading-tight text-white sm:text-4xl lg:text-6xl">
+              <h1 className="whitespace-pre-line font-poppins text-3xl font-[700] leading-tight text-white sm:text-4xl lg:text-6xl">
                 {title}
               </h1>
               {subtitle && (
